@@ -21,7 +21,7 @@ use App\Http\Controllers\Admin\BankAccountController;
 use App\Http\Controllers\Admin\MaterialController as AdminMaterialController;
 use App\Http\Controllers\Admin\RegistrationController as AdminRegistrationController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
-use App\Http\Controllers\Admin\SpeakerController as AdminSpeakerController; // [BARU] Import Speaker Controller
+use App\Http\Controllers\Admin\SpeakerController as AdminSpeakerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,7 +40,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/events', [UserEventController::class, 'index'])->name('user.events.index');
 Route::get('/event/{id}', [UserEventController::class, 'show'])->name('event.show');
 
-// [BARU] Route Kalender Jadwal
+// Route Kalender Jadwal
 Route::get('/jadwal', [UserEventController::class, 'jadwal'])->name('user.events.jadwal');
 
 // Artikel / Blog Publik
@@ -100,19 +100,17 @@ Route::middleware('auth')->group(function () {
         Route::resource('events', AdminEventController::class);
         Route::resource('banks', BankAccountController::class);
 
-        // PERBAIKAN: Manajemen Artikel (Memaksa Admin mencari berdasarkan Slug)
-        Route::resource('articles', AdminArticleController::class)->parameters([
-            'articles' => 'article:slug'
-        ]);
+        // [PERBAIKAN] Kembali menggunakan ID standar Laravel untuk backend Admin
+        Route::resource('articles', AdminArticleController::class);
 
         // Manajemen Materi Event
         Route::prefix('events/{event}')->name('materials.')->group(function () {
             Route::get('/materials', [AdminMaterialController::class, 'index'])->name('index');
             Route::post('/materials', [AdminMaterialController::class, 'store'])->name('store');
         });
-        Route::delete('/materials/{material}', [AdminMaterialController::class, 'destroy'])->name('materials.destroy'); // Disesuaikan penamaannya agar rapi
+        Route::delete('/materials/{material}', [AdminMaterialController::class, 'destroy'])->name('materials.destroy');
 
-        // --- [BARU] MANAJEMEN PEMBICARA (SPEAKER) ---
+        // --- MANAJEMEN PEMBICARA (SPEAKER) ---
         Route::post('/events/{event}/speakers', [AdminSpeakerController::class, 'store'])->name('speakers.store');
         Route::delete('/speakers/{speaker}', [AdminSpeakerController::class, 'destroy'])->name('speakers.destroy');
     });
