@@ -81,10 +81,10 @@
                 <a href="{{ route('home') }}" class="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold transition-all {{ request()->routeIs('home') ? 'bg-ems text-white shadow-lg shadow-indigo-500/30' : 'text-slate-600 hover:bg-slate-100' }}">
                     <i class="fa-solid fa-house"></i> HOME
                 </a>
-                <a href="{{ route('user.events.index') }}" class="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold transition-all {{ request()->routeIs('user.events.*') ? 'bg-ems text-white shadow-lg shadow-indigo-500/30' : 'text-slate-600 hover:bg-slate-100' }}">
+                <a href="{{ route('user.events.index') }}" class="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold transition-all {{ request()->routeIs('user.events.index', 'event.show') ? 'bg-ems text-white shadow-lg shadow-indigo-500/30' : 'text-slate-600 hover:bg-slate-100' }}">
                     <i class="fa-solid fa-calendar-days"></i> EVENT
                 </a>
-                <a href="#" class="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all">
+                <a href="{{ route('user.events.jadwal') }}" class="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold transition-all {{ request()->routeIs('user.events.jadwal') ? 'bg-ems text-white shadow-lg shadow-indigo-500/30' : 'text-slate-600 hover:bg-slate-100' }}">
                     <i class="fa-solid fa-clock-rotate-left"></i> JADWAL
                 </a>
                 <a href="{{ route('articles.index') }}" class="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold transition-all {{ request()->routeIs('articles.*') ? 'bg-ems text-white shadow-lg shadow-indigo-500/30' : 'text-slate-600 hover:bg-slate-100' }}">
@@ -135,10 +135,10 @@
                 <a href="{{ route('home') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold {{ request()->routeIs('home') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' }}">
                     <i class="fa-solid fa-house w-6 text-center"></i> Beranda
                 </a>
-                <a href="{{ route('user.events.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold {{ request()->routeIs('user.events.*') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' }}">
+                <a href="{{ route('user.events.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold {{ request()->routeIs('user.events.index', 'event.show') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' }}">
                     <i class="fa-solid fa-calendar-days w-6 text-center"></i> Event Terbaru
                 </a>
-                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-slate-600">
+                <a href="{{ route('user.events.jadwal') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold {{ request()->routeIs('user.events.jadwal') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' }}">
                     <i class="fa-solid fa-clock-rotate-left w-6 text-center"></i> Jadwal
                 </a>
                 <a href="{{ route('articles.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold {{ request()->routeIs('articles.*') ? 'bg-indigo-50 text-indigo-600' : 'text-slate-600' }}">
@@ -198,7 +198,7 @@
                     <ul class="space-y-4 text-sm font-medium text-slate-500">
                         <li><a href="{{ route('home') }}" class="hover:text-indigo-600 transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 h-0.5 bg-indigo-600 transition-all"></span> Beranda</a></li>
                         <li><a href="{{ route('user.events.index') }}" class="hover:text-indigo-600 transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 h-0.5 bg-indigo-600 transition-all"></span> Event Terbaru</a></li>
-                        <li><a href="#" class="hover:text-indigo-600 transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 h-0.5 bg-indigo-600 transition-all"></span> Jadwal Webinar</a></li>
+                        <li><a href="{{ route('user.events.jadwal') }}" class="hover:text-indigo-600 transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 h-0.5 bg-indigo-600 transition-all"></span> Jadwal Webinar</a></li>
                         <li><a href="{{ route('articles.index') }}" class="hover:text-indigo-600 transition-colors flex items-center gap-2 group"><span class="w-0 group-hover:w-2 h-0.5 bg-indigo-600 transition-all"></span> Artikel</a></li>
                     </ul>
                 </div>

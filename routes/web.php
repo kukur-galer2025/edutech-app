@@ -40,6 +40,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/events', [UserEventController::class, 'index'])->name('user.events.index');
 Route::get('/event/{id}', [UserEventController::class, 'show'])->name('event.show');
 
+// [BARU] Route Kalender Jadwal
+Route::get('/jadwal', [UserEventController::class, 'jadwal'])->name('user.events.jadwal');
+
 // Artikel / Blog Publik
 Route::prefix('articles')->name('articles.')->group(function () {
     Route::get('/', [UserArticleController::class, 'index'])->name('index');

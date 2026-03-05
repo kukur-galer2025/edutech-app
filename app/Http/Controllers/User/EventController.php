@@ -41,4 +41,29 @@ class EventController extends Controller
         
         return view('user.events.show', compact('event'));
     }
+
+    /**
+     * Menampilkan Kalender Jadwal Event.
+     * Mengarah ke: resources/views/user/events/jadwal.blade.php
+     */
+    public function jadwal()
+    {
+        // Ambil semua event yang memiliki tanggal mulai
+        $events = Event::whereNotNull('start_time')->get();
+        $kalender_events = [];
+
+        foreach ($events as $event) {
+            $kalender_events[] = [
+                'title' => $event->title,
+                // Format ISO8601 standar FullCalendar (YYYY-MM-DDTHH:MM:SS)
+                'start' => $event->start_time->format('Y-m-d\TH:i:s'), 
+                'end'   => $event->end_time ? $event->end_time->format('Y-m-d\TH:i:s') : null,
+                'url'   => route('event.show', $event->id),
+                'backgroundColor' => '#4f46e5', // Warna ungu tema Edutech (ems)
+                'borderColor'     => '#4f46e5',
+            ];
+        }
+
+        return view('user.events.jadwal', compact('kalender_events'));
+    }
 }
